@@ -184,6 +184,29 @@ if ($status) {
 }	
 ```
 jika `$status` = `true` maka tentukan nilai variable `$cost`='' dan request info total berat produk melalui method `getwight()` pada class `cart` system library opencart. Data total berat disimpan pada session yang sedang aktif, begitu juga seluruh data yang berhubungan dengan cart/checkout
-variable `$rates` merupakan data maping yang disetting sebelumnnya pada panel Admin shipping sicepat yang diperoleh dari table `setting` pada database.
+variable `$rates` merupakan list data maping yang disetting sebelumnnya pada panel Admin shipping sicepat yang diperoleh dari table `setting` pada database.
 > method `$this->config->get($key)` merupakan method default untuk memperoleh nilai dari field `value` pada table `setting` berdasakan `key`
+
+---
+
+```php
+foreach ($rates as $rate) {
+	$data = explode(':', $rate);
+	if( trim($address['city']) == trim($data[0]) ){	
+	     $origin = $this->config->get('sicepat_origin');	
+	     try {
+	    	$response = json_decode( $this->getTarif("?origin=$origin&destination=$data[1]&weight=$weight") ,false) ;
+	    	...
+	    }
+	}
+}
+```
+kemudian melakukan looping atas variable `$rates`, mencari apakah nilai dari `$address['city']` sama dengan `$data[0]` yaitu index kota pada maping sicepat, jika ada maka mulai memberikan nilai kode origin pada variable `$origin` dan menyertakan kode destinasi pada variable `$data[o]`. 
+
+Setelah itu lanjut mencoba mengirimkan paramater kepada API sicepat melalui method `getTarif()`. Parameter yang dibutuhkan antara lain `origin`,`destination` dan `weight`, untuk lebih jelas silahkan baca dokumentasi API Sicepat yang telah disediakan secara terpisah oleh Ekspedisi Sicepat. Berikut penjelasan singkat mengenai isi dari method tersebut:
+```php
+
+```
+
+
 
