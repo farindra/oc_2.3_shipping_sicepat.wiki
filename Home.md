@@ -68,4 +68,4 @@ Jika semua file telah dipersiapkan, maka strukturnya akan terbentuk seperti beri
 ### SCOPE PENJELASAN ISI DARI SETIAP FILE
 Selanjutnya dijelaskan isi dari setiap file di atas, baik itu dari class, function dan logic  yang akan digunakan. Penjelasan hanya fokus terhadap bagian yang telah dimodifikasi, tidak akan membahas bagian umum dari fungsi default opencart, untuk referensi penjelasan lebih dalam tentang opencart bisa ditemukan disini --> <a href="http://docs.opencart.com/en-gb/introduction/" target="_blank"><img src="http://docs.opencart.com/image/opencart-logo.png" height="15" /></a> .
 
-Next &nbsp;  [#1 Admin - View](../%231-Admin---View)
+Next &nbsp;  [#1 Admin - View](%231-Admin---View)
