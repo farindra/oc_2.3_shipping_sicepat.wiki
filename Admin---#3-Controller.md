@@ -16,7 +16,21 @@ public function index() {
 ```
 api-key dan origin diperlukan nanti untuk keperluan API sicepat dalam menentukan tarif ongkir.
 
-perhatikan penambahan field `sicepat_origin` untuk menampung nilai dari origin sicepat. Pada view, ini merupakan *properti select* dan disimpan dalam code dan bukan nama contoh `CGK` untuk origin Jakarta, sedangkan key `origin` pada variable `$data[]` adalah master origin yang didapat dari file `sicepat_origin.json` 
+berikut adalah penambahan field `sicepat_api_key` untuk menampung nilai dari `api-key` sicepat yang dibutuhkan untuk request API sicepat. Pada view, ini merupakan *properti input* dan disimpan dalam format string. API key diperoleh langsung dari expedisi sicepat dan bersifat rahasia.
+
+```php
+public function index() {
+	...
+	if (isset($this->request->post['sicepat_api_key'])) {
+		$data['sicepat_api_key'] = $this->request->post['sicepat_api_key'];
+	} else {
+		$data['sicepat_api_key'] = $this->config->get('sicepat_api_key');
+	}
+        ...
+}
+```
+
+berikut adalah penambahan field `sicepat_origin` untuk menampung nilai dari `origin` sicepat. Pada view, ini merupakan *properti select* dan disimpan dalam code dan bukan nama contoh `CGK` untuk origin Jakarta, sedangkan key `origin` pada variable `$data[]` adalah master origin yang didapat dari file `sicepat_origin.json` 
 ```php
 public function index() {
 	...
@@ -30,3 +44,5 @@ public function index() {
 	...
 }
 ```
+
+Tahapan ini meripakan tahapan akhri dalam modifkasi back-end pada folder Admin, selanjutnya kita akan melakukan modifikasi pada back-end catalog.
