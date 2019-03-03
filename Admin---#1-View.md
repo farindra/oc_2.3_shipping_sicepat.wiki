@@ -33,3 +33,47 @@ field `api-key` tipe input dan field `origin` tipe select, merupakan field yang 
 ...
 ```
 
+Selanjutnya membuat form untuk maping antara kode wilayah pada sistem opencart default dengan kode destinasi sicepat ( bisa berupa nama kota atau kode ) tergantung penggunaan pada modul shipping primary yang sudah terpasang sebelumnya. Pada kasus sicepat ini maping menggunakan key/field `city` pada table `customer_address` dimana key merupakan nama kota dan bukan kode. 
+
+```html
+...
+<?php foreach ($geo_zones as $geo_zone) { ?>
+    <div class="tab-pane" id="tab-geo-zone<?php echo $geo_zone['geo_zone_id']; ?>">
+        <div class="form-group"> <label class="col-sm-2 control-label" for="input-rate<?php echo $geo_zone['geo_zone_id']; ?>"><span data-toggle="tooltip" title="<?php echo $help_rate; ?>">
+                    <?php echo $entry_rate; ?></span></label>
+            <div class="col-sm-10"> <textarea name="sicepat_<?php echo $geo_zone['geo_zone_id']; ?>_rate" rows="5" placeholder="<?php echo $entry_rate; ?>" id="input-rate<?php echo $geo_zone['geo_zone_id']; ?>" class="form-control"><?php echo ${'sicepat_' . $geo_zone['geo_zone_id'] . '_rate'}; ?></textarea> </div>
+        </div>
+        <div class="form-group"> <label class="col-sm-2 control-label" for="input-status<?php echo $geo_zone['geo_zone_id']; ?>">
+                <?php echo $entry_status; ?></label>
+            <div class="col-sm-10"> <select name="sicepat_<?php echo $geo_zone['geo_zone_id']; ?>_status" id="input-status<?php echo $geo_zone['geo_zone_id']; ?>" class="form-control">
+                    <?php if (${'sicepat_' . $geo_zone['geo_zone_id'] . '_status'}) { ?>
+                    <option value="1" selected="selected">
+                        <?php echo $text_enabled; ?>
+                    </option>
+                    <option value="0">
+                        <?php echo $text_disabled; ?>
+                    </option>
+                    <?php } else { ?>
+                    <option value="1">
+                        <?php echo $text_enabled; ?>
+                    </option>
+                    <option value="0" selected="selected">
+                        <?php echo $text_disabled; ?>
+                    </option>
+                    <?php } ?>
+                </select> </div>
+        </div>
+    </div>
+<?php } ?>	
+...
+```
+
+Setelah membuat form, kita harus membuat `Geo Zone` baru untuk sicepat, karena Geo Zone dibutuhkan untuk cakupan yang diizinkan agar modul shipping sicepat bisa digunakan. gunakan nama `sicepat` untuk Geo Zone tersebut.
+Menu pembuatan Geo Zone terletak pada Admin System-->Localisation-->Geo Zones
+
+<a href="https://ibb.co/3Y4HdhX" target="_blank"><img src="https://i.ibb.co/3Y4HdhX/Screenshot-from-2019-03-03-14-14-53.png" alt="Screenshot-from-2019-03-03-14-14-53" border="0"></a>
+
+
+
+ 
+
