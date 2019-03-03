@@ -69,9 +69,13 @@ Selanjutnya membuat form untuk maping antara kode wilayah pada sistem opencart d
 <?php } ?>	
 ...
 ```
+<a href="https://ibb.co/02Y3gsc"><img src="https://i.ibb.co/54sVNK6/Screenshot-from-2019-03-03-14-43-34.png" alt="Screenshot-from-2019-03-03-14-43-34" border="0"></a>
+
+Contoh format map rate adalah  `Serpong Tangerang Selatan:TGR0001,`
 
 ---
-Setelah membuat form, kita harus membuat `Geo Zone` baru untuk sicepat, karena Geo Zone dibutuhkan untuk cakupan yang diizinkan agar modul shipping sicepat bisa digunakan. gunakan nama `sicepat` untuk Geo Zone tersebut.
+
+Setelah membuat form, kita harus membuat `Geo Zone` baru untuk sicepat, karena Geo Zone dibutuhkan untuk cakupan yang diizinkan agar modul shipping sicepat bisa tampil pada metode pengiriman. Gunakan nama `sicepat` untuk Geo Zone tersebut.
 Menu pembuatan Geo Zone terletak pada Admin System-->Localisation-->Geo Zones
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/R4YWbHn/Screenshot-from-2019-03-03-14-14-53.png" alt="Screenshot-from-2019-03-03-14-14-53" border="0"></a>
