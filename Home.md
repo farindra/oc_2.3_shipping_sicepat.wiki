@@ -66,4 +66,4 @@ Jika semua file telah dipersiapkan, maka strukturnya akan terbentuk seperti beri
 ```
 ---
 ### SCOPE PENJELASAN ISI DARI SETIAP FILE
-Berikut ini akan dijelaskan isi dari setiap file di atas, baik itu dari class, function dan logic  yang akan digunakan. Penjelasan hanya fokus terhadap bagian yang telah dimodifikasi, tidak akan membahas bagian umum dari fungsi default opencart, untuk referensi penjelasan lebih dalam tentang opencart bisa ditemukan disini --> <a href="http://docs.opencart.com/en-gb/introduction/" target="_blank"><img src="http://docs.opencart.com/image/opencart-logo.png" height="15" /></a> .
+Selanjutnya dijelaskan isi dari setiap file di atas, baik itu dari class, function dan logic  yang akan digunakan. Penjelasan hanya fokus terhadap bagian yang telah dimodifikasi, tidak akan membahas bagian umum dari fungsi default opencart, untuk referensi penjelasan lebih dalam tentang opencart bisa ditemukan disini --> <a href="http://docs.opencart.com/en-gb/introduction/" target="_blank"><img src="http://docs.opencart.com/image/opencart-logo.png" height="15" /></a> .
