@@ -19,3 +19,5 @@ $_['text_title']  = 'SICEPAT Shipping';
 $_['text_weight'] = 'Berat:';
 ```
 
+---
+Next &nbsp;  [#6 Catalog - Model](%234-Catalog---Model)
