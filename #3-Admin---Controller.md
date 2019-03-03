@@ -54,4 +54,4 @@ public function index() {
 Tahapan ini merupakan tahapan akhri dalam modifkasi back-end pada folder Admin, selanjutnya kita akan melakukan modifikasi pada back-end catalog.
 
 ---
-Next &nbsp;  [#3 Admin - Controller](%234-Catalog---View)
+Next &nbsp;  [#3 Catalog - View](%234-Catalog---View)
