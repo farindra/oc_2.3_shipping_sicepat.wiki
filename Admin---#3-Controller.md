@@ -1,11 +1,15 @@
 ### ``` admin/controller/extension/shipping/sicepat.php ```
-File ini berfungsi sebagai controller antara view dengan model, dibuat dengan nama class baru :
+
+setelah tahapan modifikasi View dan Language selanjutnya kita perlu membuat file controller. File ini berfungsi sebagai penghubung antara frontend dengan backend, dibuat dengan nama class baru 
+
 ```php
 class  ControllerExtensionShippingsicepat  extends  Controller {
 ...
 }
 ```
-perhatikan key  `entry_api_key` dan `entry_origin` pada variable `$data[]` ini dibuat untuk keperluan *properti label* view interface admin *Extentions->extention* **sicepat** . Berikut adalah code tersebut pada method `index()`
+
+berikut adalah modifikasi variabel `$data[]`, perhatikan key  `entry_api_key` dan `entry_origin` pada variable tersebut, ini dibuat untuk keperluan *properti label* view interface admin *Extentions->extention* **sicepat** . Berikut adalah code tersebut pada method `index()`
+
 ```php
 public function index() {
 	...
@@ -14,6 +18,7 @@ public function index() {
 	...
 }
 ```
+
 api-key dan origin diperlukan nanti untuk keperluan API sicepat dalam menentukan tarif ongkir.
 
 berikut adalah penambahan field `sicepat_api_key` untuk menampung nilai dari `api-key` sicepat yang dibutuhkan untuk request API sicepat. Pada view, ini merupakan *properti input* dan disimpan dalam format string. API key diperoleh langsung dari expedisi sicepat dan bersifat rahasia.
@@ -31,6 +36,7 @@ public function index() {
 ```
 
 berikut adalah penambahan field `sicepat_origin` untuk menampung nilai dari `origin` sicepat. Pada view, ini merupakan *properti select* dan disimpan dalam code dan bukan nama contoh `CGK` untuk origin Jakarta, sedangkan key `origin` pada variable `$data[]` adalah master origin yang didapat dari file `sicepat_origin.json` 
+
 ```php
 public function index() {
 	...
@@ -45,4 +51,4 @@ public function index() {
 }
 ```
 
-Tahapan ini meripakan tahapan akhri dalam modifkasi back-end pada folder Admin, selanjutnya kita akan melakukan modifikasi pada back-end catalog.
+Tahapan ini merupakan tahapan akhri dalam modifkasi back-end pada folder Admin, selanjutnya kita akan melakukan modifikasi pada back-end catalog.
