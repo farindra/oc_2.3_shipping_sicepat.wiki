@@ -81,4 +81,4 @@ Contoh format map rate adalah  `Serpong Tangerang Selatan:TGR0001,`
 Pada tahap ini kita telah selesai membuat UI untuk panel admin menu shipping method.
 
 ---
-Next &nbsp;  [#2 Admin - Language](../%232-Admin---Language)
+Next &nbsp;  [#2 Admin - Language](%232-Admin---Language)
