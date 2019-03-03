@@ -226,4 +226,62 @@ private function getTarif($params=null, $data=null, $extraHeaders=array()){
 variabel `$apiKey` merupakan nilai dari `api_key` yang telah ditentukan pada panel Admin shipping sicepat yang akan ditempatkan pada variable `$header` untuk digunakan pada header request API sicepat sebagai syarat authentication. 
 variabel `$url` merupakan Endpoint API sicepat yang telah ditentukan untuk memperoleh list tarif yang tercover sesuai parameter yang diberikan melalui variabel `$params`
 
+---
 
+Jika respon dari API telah didapat ( detail respon terdapat pada dokumenntasi API ) maka lanjut dengan memfilter tipe shipping yang tercover kemudian menyimpan semua properti data pada variable `$quote_data[]` jika ada, jika tidak maka secara default type metode shipping sicepat tidak akan tampil. Berikut penggalan dari code tersebut.
+```php
+...
+	if($response->sicepat->status->code==200){
+ 		foreach ($response->sicepat->results as  $value) {
+ 			
+ 			switch ($value->service) {
+ 				case 'REG':
+ 					$type = $value->service ;
+ 					$description = $value->description ;
+ 					$cost =$value->tariff;
+ 					break;
+ 				case 'BEST':
+ 					$type = $value->service ;
+ 					$description = $value->description ;
+ 					$cost =$value->tariff;
+ 					break;
+ 				
+ 				default:
+ 					$type = $value->service ;
+ 					$description = $value->description ;
+ 					$cost ='';
+ 					break;
+ 			}
+
+ 			if ((string)$cost != '') {
+				$quote_data['sicepat_' . $result['geo_zone_id']. "_$type"] = array(
+					'code'         => 'sicepat.sicepat_' . $result['geo_zone_id']. "_$type",
+					'title'        => $result['name']." $type ( $description) " . '  (' . $this->language->get('text_weight') . ' ' . $this->weight->format($weight, $this->config->get('config_weight_class_id')) . ')',
+					'cost'         => $cost,
+					'tax_class_id' => $this->config->get('sicepat_tax_class_id'),
+					'text'         => $this->currency->format($this->tax->calculate($cost, $this->config->get('sicepat_tax_class_id'), $this->config->get('config_tax')), $this->session->data['currency'])
+				);
+			}
+
+ 		}
+ 	}
+...
+```
+Pada kode diatas perhatikan `switch ($value->service) {..}`, secara default kita hanya menentukan service `REG` dan `BEST`, kita akan mengabaikan type service lain yang dikembalikan oleh API Tarif sicepat sekalipun masih ada type service lain yang disediakan, hal ini dilakukan untuk menjaga konsistensi nilai penggunaan data, karena akan lebih mudah dimaintenace kedepannya. Contoh kita ingin menonaktifkan jenis type service tertentu, contoh lain yaitu nama dari type akan konsisten tidak tergantung dari perubahan API yang apabila terjadi logic dependensi dari code akan mengalami anomali.
+
+Terakhir, jika variable `$quote_data` tersedia maka lanjut menyimpan data utama shipping sicepat pada variable `$method_data` untuk dikembalikan kepada view catalog bagian checkout. Jika tidak makan akan memberikan return `false`
+...
+	if ($quote_data) {
+		$method_data = array(
+			'code'       => 'sicepat',
+			'title'      => $this->language->get('text_title'),
+			'quote'      => $quote_data,
+			'sort_order' => $this->config->get('sicepat_sort_order'),
+			'error'      => false
+		);
+	}
+...
+
+> `$this->log` merupakan class yang disediakan opencart untuk merekam log pada file untuk keperluan debug
+
+Pada metode ini mendapatkan nilai tarif shipping menggunakan REST API yang disediakan oleh sicepat, hal yang harus diperhatikan adalah selalu menyertakan log untuk setiap action yang dianggap penting untuk kegiatan maintenance dan debug.
