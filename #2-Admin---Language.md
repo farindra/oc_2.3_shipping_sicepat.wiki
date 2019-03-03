@@ -1,6 +1,6 @@
 ### `admin/language/en-gb/extension/shipping/sicepat.php`
 
-file ini merupakan file properti bahasa default ( english ) yang dibutuhkan UI pada admin panel shipping methos sicepat
+file ini merupakan file properti bahasa default ( english ) yang dibutuhkan UI pada admin panel shipping method sicepat
 
 ```php
 // Heading
@@ -29,7 +29,7 @@ $_['error_permission'] = 'Warning: You do not have permission to modify SICEPAT 
 
 ### `admin/language/id-id/extension/shipping/sicepat.php`
 
-file ini merupakan file properti bahasa custom ( Indonesia ) yang dibutuhkan UI pada admin panel shipping methos sicepat
+file ini merupakan file properti bahasa custom ( Indonesia ) yang dibutuhkan UI pada admin panel shipping method sicepat
 
 ```php
 // Heading
