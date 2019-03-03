@@ -52,4 +52,4 @@ $_['error_permission'] = 'Warning: Anda tidak memiliki akses untuk memodifikasi 
 ```
 
 ---
-Next &nbsp;  [#3 Admin - Controller](wiki/%233-Admin---Controller)
+Next &nbsp;  [#3 Admin - Controller](%233-Admin---Controller)
