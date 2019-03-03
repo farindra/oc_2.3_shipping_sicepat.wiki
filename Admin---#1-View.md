@@ -33,6 +33,8 @@ field `api-key` tipe input dan field `origin` tipe select, merupakan field yang 
 ...
 ```
 
+<a href="https://ibb.co/Z1MSc96"><img src="https://i.ibb.co/G359Cmv/Screenshot-from-2019-03-03-14-40-06.png" alt="Screenshot-from-2019-03-03-14-40-06" border="0"></a>
+---
 Selanjutnya membuat form untuk maping antara kode wilayah pada sistem opencart default dengan kode destinasi sicepat ( bisa berupa nama kota atau kode ) tergantung penggunaan pada modul shipping primary yang sudah terpasang sebelumnya. Pada kasus sicepat ini maping menggunakan key/field `city` pada table `customer_address` dimana key merupakan nama kota dan bukan kode. 
 
 ```html
@@ -68,10 +70,11 @@ Selanjutnya membuat form untuk maping antara kode wilayah pada sistem opencart d
 ...
 ```
 
+---
 Setelah membuat form, kita harus membuat `Geo Zone` baru untuk sicepat, karena Geo Zone dibutuhkan untuk cakupan yang diizinkan agar modul shipping sicepat bisa digunakan. gunakan nama `sicepat` untuk Geo Zone tersebut.
 Menu pembuatan Geo Zone terletak pada Admin System-->Localisation-->Geo Zones
 
-<a href="https://ibb.co/3Y4HdhX" target="_blank"><img src="https://i.ibb.co/3Y4HdhX/Screenshot-from-2019-03-03-14-14-53.png" alt="Screenshot-from-2019-03-03-14-14-53" border="0"></a>
+<a href="https://ibb.co/Vx7bWYN"><img src="https://i.ibb.co/PM7JZGY/Screenshot-from-2019-03-03-14-34-37.png" alt="Screenshot-from-2019-03-03-14-34-37" border="2"></a>
 
 
 
