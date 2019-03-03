@@ -79,5 +79,6 @@ Selanjutnya membuat form Geo Zone untuk maping antara kode wilayah pada sistem o
 Contoh format map rate adalah  `Serpong Tangerang Selatan:TGR0001,`
 
 Pada tahap ini kita telah selesai membuat UI untuk panel admin menu shipping method.
+
 ---
 Next &nbsp;  [#2 Admin - Language](../%232-Admin---Language)
