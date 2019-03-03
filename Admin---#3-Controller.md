@@ -1,5 +1,3 @@
-**Tahap Pertama** adalah persiapan untuk pembuatan interface admin
-
 ### ``` admin/controller/extension/shipping/sicepat.php ```
 File ini berfungsi sebagai controller antara view dengan model, dibuat dengan nama class baru :
 ```php
