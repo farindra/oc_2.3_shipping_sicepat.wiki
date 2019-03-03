@@ -176,12 +176,14 @@ setelah itu melakukan looping tehadap data `geo_zone` tersebut, jika Geo Zone ak
 ---
 
 ```php
-if ($status) {
+...
+   if ($status) {
 	$cost = '';
 	$weight = $this->cart->getweight();							
 	$rates = explode(',', $this->config->get('sicepat_' . $result['geo_zone_id'] . '_rate'));
 	...
-}	
+   }
+...	
 ```
 jika `$status` = `true` maka tentukan nilai variable `$cost`='' dan request info total berat produk melalui method `getwight()` pada class `cart` system library opencart. Data total berat disimpan pada session yang sedang aktif, begitu juga seluruh data yang berhubungan dengan cart/checkout
 variable `$rates` merupakan list data maping yang disetting sebelumnnya pada panel Admin shipping sicepat yang diperoleh dari table `setting` pada database.
@@ -190,7 +192,8 @@ variable `$rates` merupakan list data maping yang disetting sebelumnnya pada pan
 ---
 
 ```php
-foreach ($rates as $rate) {
+  ...
+  foreach ($rates as $rate) {
 	$data = explode(':', $rate);
 	if( trim($address['city']) == trim($data[0]) ){	
 	     $origin = $this->config->get('sicepat_origin');	
@@ -199,14 +202,28 @@ foreach ($rates as $rate) {
 	    	...
 	    }
 	}
-}
+  }
+  ...
 ```
 kemudian melakukan looping atas variable `$rates`, mencari apakah nilai dari `$address['city']` sama dengan `$data[0]` yaitu index kota pada maping sicepat, jika ada maka mulai memberikan nilai kode origin pada variable `$origin` dan menyertakan kode destinasi pada variable `$data[o]`. 
 
 Setelah itu lanjut mencoba mengirimkan paramater kepada API sicepat melalui method `getTarif()`. Parameter yang dibutuhkan antara lain `origin`,`destination` dan `weight`, untuk lebih jelas silahkan baca dokumentasi API Sicepat yang telah disediakan secara terpisah oleh Ekspedisi Sicepat. Berikut penjelasan singkat mengenai isi dari method tersebut:
 ```php
+private function getTarif($params=null, $data=null, $extraHeaders=array()){
+    ...
+	$apiKey = $this->config->get('sicepat_api_key')  ;
+	$headers =  array(
+	    'Accept: application/json',
+	    'Content-type: application/json',
+	    'api-key: '. $apiKey,
+	);
+        
+        $url = "http://api.sicepat.com/customer/tariff" . $params ;
+    ...
+}
 
 ```
-
+variabel `$apiKey` merupakan nilai dari `api_key` yang telah ditentukan pada panel Admin shipping sicepat yang akan ditempatkan pada variable `$header` untuk digunakan pada header request API sicepat sebagai syarat authentication. 
+variabel `$url` merupakan Endpoint API sicepat yang telah ditentukan untuk memperoleh list tarif yang tercover sesuai parameter yang diberikan melalui variabel `$params`
 
 
