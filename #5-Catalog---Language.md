@@ -20,4 +20,4 @@ $_['text_weight'] = 'Berat:';
 ```
 
 ---
-Next &nbsp;  [#6 Catalog - Model](%234-Catalog---Model)
+Next &nbsp;  [#6 Catalog - Model](%236-Catalog---Model)
