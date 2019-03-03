@@ -51,3 +51,5 @@ $_['help_rate']        = 'Format pengisian adalah "Nama Kota:kode_destinasi_sice
 $_['error_permission'] = 'Warning: Anda tidak memiliki akses untuk memodifikasi  SICEPAT Shipping!';
 ```
 
+---
+Next &nbsp;  [#3 Admin - Controller](../%233-Admin---Controller)
