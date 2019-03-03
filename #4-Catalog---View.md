@@ -21,3 +21,6 @@ file ini adalah master data origin yang diperoleh dari sicepat ( via API ), data
 ```
 
 karena origin yang kita tentukan yaitu Jakarta maka kode yang digunakan adalah `CGK`, kode tersebut akan digunakan untuk paramater API pada saat request tariff sicepat.
+
+---
+Next &nbsp;  [#5 Catalog - Language](%234-Catalog---Language)
