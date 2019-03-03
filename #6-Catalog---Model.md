@@ -270,6 +270,7 @@ Jika respon dari API telah didapat ( detail respon terdapat pada dokumenntasi AP
 Pada kode diatas perhatikan `switch ($value->service) {..}`, secara default kita hanya menentukan service `REG` dan `BEST`, kita akan mengabaikan type service lain yang dikembalikan oleh API Tarif sicepat sekalipun masih ada type service lain yang disediakan, hal ini dilakukan untuk menjaga konsistensi nilai penggunaan data, karena akan lebih mudah dimaintenace kedepannya. Contoh kita ingin menonaktifkan jenis type service tertentu, contoh lain yaitu nama dari type akan konsisten tidak tergantung dari perubahan API yang apabila terjadi logic dependensi dari code akan mengalami anomali.
 
 Terakhir, jika variable `$quote_data` tersedia maka lanjut menyimpan data utama shipping sicepat pada variable `$method_data` untuk dikembalikan kepada view catalog bagian checkout. Jika tidak makan akan memberikan return `false`
+```php
 ...
 	if ($quote_data) {
 		$method_data = array(
@@ -281,7 +282,7 @@ Terakhir, jika variable `$quote_data` tersedia maka lanjut menyimpan data utama 
 		);
 	}
 ...
-
+```
 > `$this->log` merupakan class yang disediakan opencart untuk merekam log pada file untuk keperluan debug
 
 Pada metode ini mendapatkan nilai tarif shipping menggunakan REST API yang disediakan oleh sicepat, hal yang harus diperhatikan adalah selalu menyertakan log untuk setiap action yang dianggap penting untuk kegiatan maintenance dan debug.
