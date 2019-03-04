@@ -154,7 +154,8 @@ ini merupakan line code default pada opencart untuk memperoleh data `geo_zone` p
 ---
 
 ```php
-oreach ($query->rows as $result) {									
+...
+   foreach ($query->rows as $result) {									
 	if ($this->config->get('sicepat_' . $result['geo_zone_id'] . '_status')) {
 		$query = $this->db->query("SELECT * FROM " . DB_PREFIX . "zone_to_geo_zone WHERE geo_zone_id = '" . (int)$result['geo_zone_id'] . "' AND country_id = '" . (int)$address['country_id'] . "' AND (zone_id = '" . (int)$address['zone_id'] . "' OR zone_id = '0')");
 
@@ -168,7 +169,8 @@ oreach ($query->rows as $result) {
 		}
 		...
 	}
-}
+   }
+...
 ```
 
 setelah itu melakukan looping tehadap data `geo_zone` tersebut, jika Geo Zone aktif maka lanjut mencari data yang sesuai dengan `geo_zone_id` dari data `$query`, `country_id`,`zone_id` dari data variable `$address` customer, jika ditemukan maka berikan nilai untuk variable `$status` = `true`, jika tidak maka `false`
